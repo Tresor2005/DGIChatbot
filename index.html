@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot DGI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="chatbot-container">
+    <div id="chatbot">
+      <div id="chatbot-header">
+        <span>Chatbot DGI</span>
+        <div>
+          <span id="chatbot-close">✖</span>
+        </div>
+      </div>
+      <div id="chatbot-body">
+        <div class="chatbot-message bot">Comment puis-je vous aider ?</div>
+      </div>
+      <div id="chatbot-footer">
+        <div id="chatbot-buttons">
+          <button class="chatbot-button" onclick="handleButtonClick('Renseignement')">Renseignement</button>
+          <button class="chatbot-button" onclick="handleButtonClick('E-Service')">E-Service</button>
+          <button class="chatbot-button" onclick="handleButtonClick('Doc')">Doc</button>
+          <button class="chatbot-button" onclick="handleButtonClick('Agent IA')">Agent IA</button>
+        </div>
+      </div>
+    </div>
+    <div id="chatbot-toggle">💬</div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+// Charger les boutons personnalisés depuis le localStorage
+document.addEventListener('DOMContentLoaded', function() {
+  const savedButtons = JSON.parse(localStorage.getItem('chatbotMainButtons'));
+  const chatbotButtons = document.getElementById('chatbot-buttons');
+  
+  if (savedButtons && savedButtons.length > 0) {
+    chatbotButtons.innerHTML = '';
+    
+    savedButtons.forEach(button => {
+      const buttonElement = document.createElement('button');
+      buttonElement.className = 'chatbot-button';
+      buttonElement.textContent = button.name;
+      buttonElement.onclick = function() { handleButtonClick(button.action); };
+      chatbotButtons.appendChild(buttonElement);
+    });
+    
+    // Ajouter le bouton Agent IA à la fin
+    const agentIAButton = document.createElement('button');
+    agentIAButton.className = 'chatbot-button';
+    agentIAButton.textContent = 'Agent IA';
+    agentIAButton.onclick = function() { handleButtonClick('Agent IA'); };
+    chatbotButtons.appendChild(agentIAButton);
+  }
+});
+</script>
+</body>
+</html>
